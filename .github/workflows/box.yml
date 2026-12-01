@@ -1,0 +1,1 @@
+{name: box-ci, on: [push, workflow_dispatch], jobs: {hello: {runs-on: xenoci, steps: [{run: "sw_vers; xcodebuild -version || true; echo box-ci-personal-ok"}]}}}
