@@ -1,0 +1,10 @@
+name: jempl-usertest
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: xenobox
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sw_vers; xcodebuild -version
+          mkdir -p /tmp/u && cd /tmp/u && swift package init --type executable --name Hello >/dev/null && swift build && .build/debug/Hello
